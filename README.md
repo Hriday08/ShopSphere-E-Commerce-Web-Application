@@ -73,18 +73,4 @@ Each component or page has its own CSS file next to it.
 3. `CartContext` keeps the cart items in state and copies them to Local Storage every time they change.
 4. React Router switches between the pages without reloading the browser.
 
-## Screenshots
 
-Add your own screenshots to a `screenshots` folder and update these paths.
-
-| Home page | Product details |
-| --- | --- |
-| ![Home page](screenshots/home.png) | ![Product details](screenshots/product-details.png) |
-
-| Cart | Mobile view |
-| --- | --- |
-| ![Cart](screenshots/cart.png) | ![Mobile view](screenshots/mobile.png) |
-
-## Credits
-
-Product data and images are provided by the [Fake Store API](https://fakestoreapi.com/).
