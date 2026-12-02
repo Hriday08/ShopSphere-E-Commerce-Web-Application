@@ -1,0 +1,284 @@
+/* ---------- Design tokens (colors, fonts, spacing) ---------- */
+:root {
+  --color-bg: #f4f7f7;
+  --color-surface: #ffffff;
+  --color-text: #17252a;
+  --color-muted: #5b6b6f;
+  --color-border: #dde5e6;
+  --color-primary: #0f766e;
+  --color-primary-dark: #0b5c56;
+  --color-deep: #0f3d3a;
+  --color-star: #e8a317;
+  --color-danger: #b42318;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 4px rgba(15, 37, 42, 0.05), 0 8px 20px rgba(15, 37, 42, 0.07);
+
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Reset and base styles ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page {
+  padding-top: 32px;
+  padding-bottom: 24px;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-primary.added {
+  background: #166534;
+}
+
+.btn-outline {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--color-deep);
+}
+
+.btn-light:hover {
+  background: #e3f0ef;
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  color: var(--color-danger);
+}
+
+/* ---------- Rating ---------- */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+}
+
+.rating-star {
+  color: var(--color-star);
+}
+
+.rating-value {
+  font-weight: 600;
+}
+
+.rating-count {
+  color: var(--color-muted);
+}
+
+/* ---------- Loading and error states ---------- */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 72px 0;
+  color: var(--color-muted);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 32px auto;
+  padding: 32px 24px;
+  border: 1px solid #f0c9c5;
+  border-radius: var(--radius);
+  background: #fff6f5;
+  text-align: center;
+}
+
+.error-box h3 {
+  color: var(--color-danger);
+}
+
+.error-box .btn {
+  margin-top: 8px;
+}
+
+/* ---------- Quantity selector ---------- */
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.quantity button {
+  width: 38px;
+  height: 40px;
+  border: 0;
+  background: none;
+  font-size: 1.15rem;
+  transition: background-color 0.2s;
+}
+
+.quantity button:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.quantity button:disabled {
+  color: #b5c0c2;
+  cursor: not-allowed;
+}
+
+.quantity span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 600;
+}
